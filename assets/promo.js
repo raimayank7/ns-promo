@@ -49,6 +49,8 @@
     $('[data-pr-share]', box).textContent = 'Your card fills about ' + Math.round(Math.min(1, c.views / c.avail) * 100) + '% of the card spaces in this place each day.';
     var warn = [];
     if (c.capped) warn.push('This place can show a card about ' + num(about(c.avail)) + ' times a day, so a daily budget above ' + inr(c.maxDaily) + ' adds nothing. You pay only for what can be shown. For more views pick Everywhere or run more days.');
+    var typed = +f.elements.namedItem('daily').value;   /* audit 3 Dec: say so when a typed budget below the lowest is raised */
+    if (typed && typed < R.budget.min) warn.push('The lowest daily budget is ' + inr(R.budget.min) + ', so the estimate uses ' + inr(R.budget.min) + ' a day.');
     if (c.total < R.min_total) warn.push('The smallest promotion is ' + inr(R.min_total) + ' in total. Add days or raise the daily budget.');
     var w = $('[data-pr-warn]', box);
     w.innerHTML = warn.map(function (x) { return '<p>' + NS.esc(x) + '</p>'; }).join('');
