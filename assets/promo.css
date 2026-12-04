@@ -58,3 +58,5 @@
 /* longer-run discounts: the line under the days and the saving under the total */
 .pr-disc{margin:6px 0 0;font-size:.85rem;color:var(--soft)}.pr-disc b{color:var(--ink)}
 .pr-save{margin:-8px 0 12px;font-weight:700;color:var(--ok,#15803d)}
+/* audit B 4 Dec: the "contact form" links inside text get a 40 px tall tap area without moving the text */
+.pr-intro a,.ct-box a{display:inline-block;padding:11px 0;margin:-11px 0}
