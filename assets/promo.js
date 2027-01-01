@@ -30,8 +30,10 @@
     var want = daily / rate * 1000, views = Math.min(want, avail), capped = want > avail;
     var payDay = views * rate / 1000, full = payDay * days;
     /* longer runs cost less: the biggest discount whose days this run reaches (rates.json discounts) */
-    var off = (R.discounts || []).reduce(function (o, d) { return days >= d.days && d.off > o ? d.off : o; }, 0), total = full * (1 - off);
-    return { daily: daily, days: days, place: place, india: india, rate: rate, avail: avail, views: views, capped: capped, payDay: payDay, total: total, full: full, off: off,
+    var offDays = (R.discounts || []).reduce(function (o, d) { return days >= d.days && d.off > o ? d.off : o; }, 0);
+    var offBig = (R.volume || []).reduce(function (o, d) { return full >= d.total && d.off > o ? d.off : o; }, 0);   /* big campaigns */
+    var off = Math.max(offDays, offBig), why = offBig > offDays ? 'a bigger campaign' : 'a longer run', total = full * (1 - off);
+    return { daily: daily, days: days, place: place, india: india, rate: rate, avail: avail, views: views, capped: capped, payDay: payDay, total: total, full: full, off: off, why: why,
       maxDaily: Math.ceil(avail * rate / 1000) };
   }
 
@@ -39,7 +41,7 @@
     var c = calc(), lo = c.views * 0.85, hi = c.views;
     $('[data-pr-total]', box).textContent = inr(c.total);
     $('[data-pr-sum]', box).textContent = inr(c.payDay) + ' a day × ' + c.days + (c.days === 1 ? ' day' : ' days') +
-      (c.off ? ' = ' + inr(c.full) + ', less ' + Math.round(c.off * 100) + '% for a longer run' : '');
+      (c.off ? ' = ' + inr(c.full) + ', less ' + Math.round(c.off * 100) + '% for ' + c.why : '');
     var sv = $('[data-pr-save]', box); if (sv) { sv.hidden = !c.off; sv.textContent = c.off ? 'You save ' + inr(c.full - c.total) : ''; }
     $('[data-pr-rate]', box).textContent = inr(c.rate) + ' per 1,000 views';
     $('[data-pr-vday]', box).textContent = num(about(lo)) + ' – ' + num(about(hi));
