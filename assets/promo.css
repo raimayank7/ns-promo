@@ -93,3 +93,15 @@
 .of-c b{grid-row:span 2;font-size:.85rem}.of-c .of-cl{font-weight:700}.of-c span{font-size:.92rem}
 .of-c.of-ok b{color:var(--ok,#15803d)}.of-c.of-part b{color:#b45309}.of-c.of-no b{color:var(--bad,#b91c1c)}
 @media (max-width:520px){.of-c{grid-template-columns:1fr}.of-c b{grid-row:auto}}
+/* an offer opened inside NSBiz (owner 2 Jan 2027: it should look like a screen of the program, not a website page): software text
+   sizes, sections as panels, no website crumbs, the same buttons as the App */
+html.embed .of-page{max-width:860px;font-size:14px;line-height:1.5}
+html.embed .of-page .crumbs{margin:0 0 8px}html.embed .of-page .crumbs>a:first-child{display:none}html.embed .of-page .crumbs{font-size:0!important;line-height:0}html.embed .of-index .crumbs{display:none}html.embed .of-page .crumbs>a:nth-child(2){font-size:13px;line-height:1.4;display:inline-flex;align-items:center;min-height:32px}
+html.embed .of-page h1{font-size:20px;line-height:1.25}html.embed .of-page h2{font-size:15px;margin:18px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+html.embed .of-page :is(.lead,p,li,summary){font-size:14px}html.embed .of-page :is(.of-note,.of-prov,.of-src,.of-src a,.of-fine){font-size:13px}
+html.embed .of-note{margin:0 0 12px;padding:8px 12px;border-radius:6px}
+html.embed .of-hero{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;margin:0 0 8px;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+html.embed .of-hero img{border-radius:6px;box-shadow:none}html.embed .of-go{min-height:38px;padding:6px 16px;font-size:14px}
+html.embed :is(.of-ticks,.of-watch) li{padding-block:5px}html.embed .of-faq{border-radius:6px;padding:8px 12px;margin:6px 0}
+html.embed .of-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}html.embed .of-tile{border-radius:8px}html.embed .of-tile b{font-size:14px}html.embed .of-tile span{font-size:13px}
+@media (max-width:760px){html.embed .of-hero{grid-template-columns:1fr}html.embed .of-go{min-height:44px}}
